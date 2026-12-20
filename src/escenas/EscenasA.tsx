@@ -89,8 +89,8 @@ export const EscenaEspera: React.FC<{ c: Ctx }> = ({ c }) => {
   const pose = poseIdle(t, 1);
   pose.torso = [-0.025, 0.03 * Math.sin(t * 0.8), 0.012 * Math.sin(t * 1.1)];
   pose.head = [-0.21 + 0.03 * Math.sin(t * 1.35 + idx), 0.03 * Math.sin(t * 0.9), 0.02 * Math.sin(t * 0.7)];
-  pose.armL = { s: [-0.12 + 0.03 * Math.sin(t * 1.2), 0, -0.21], e: -0.5 };
-  pose.armR = { s: [0.06, 0, 0.18], e: -0.36 };
+  pose.armL = { s: [-0.12 + 0.03 * Math.sin(t * 1.2), 0, -0.21], e: -0.2 };
+  pose.armR = { s: [0.06, 0, 0.18], e: -0.16 };
   return (
     <>
       <Suelo />
@@ -123,7 +123,7 @@ export const EscenaTiempo: React.FC<{ c: Ctx }> = ({ c }) => {
     torso: [0.055, 0.03 * Math.sin(t * 0.8), 0],
     head: [0.25, 0.05 * Math.sin(t * 1.1), 0],
     armL: { s: [-1.0, 0, -0.22], e: -1.55 },
-    armR: { s: [0.08, 0, 0.18], e: -0.36 },
+    armR: { s: [0.08, 0, 0.18], e: -0.2 },
   };
   const cubos = Array.from({ length: 9 }, (_, i) => {
     const span = 4.95;
@@ -258,8 +258,8 @@ export const EscenaDisciplina: React.FC<{ c: Ctx }> = ({ c }) => {
     ...POSE_STAND_FIRM,
     torso: [-0.03 + resp * 0.012, 0, 0],
     head: [-0.04 + Math.sin(t * 1.6) * 0.015, 0.05 * Math.sin(t * 0.9), 0],
-    armL: { s: [0.06, 0, -0.32 - Math.abs(resp) * 0.02], e: -0.46 },
-    armR: { s: [0.06, 0, 0.32 + Math.abs(resp) * 0.02], e: -0.46 },
+    armL: { s: [0.06, 0, -0.32 - Math.abs(resp) * 0.02], e: -0.22 },
+    armR: { s: [0.06, 0, 0.32 + Math.abs(resp) * 0.02], e: -0.22 },
   };
   return (
     <>

@@ -132,15 +132,17 @@ export const EscenaPaso: React.FC<{ c: Ctx }> = ({ c }) => {
   let pose: Pose;
   if (idx === 0) {
     pose = mixPose(poseIdle(t, 1), poseWalk(t * 9.4 + 0.4), 0.6);
-    pose.head = [-0.16, -0.1, 0];
+    pose.head = [-0.12, -0.04, 0.12];
   } else if (idx === 1) {
-    pose = { ...poseIdle(t, 1), torso: [0.05, -0.08, 0], head: [0.2, -0.12, 0] };
-    pose.armL = { s: [-0.95, 0, -0.22], e: -1.0 + 0.05 * Math.sin(t * 5) };
-    pose.armR = { s: [-0.95, 0, 0.22], e: -1.0 - 0.05 * Math.sin(t * 5) };
+    // Señala el libro (a la izquierda) en el plano del dibujo.
+    pose = { ...poseIdle(t, 1), torso: [0.03, 0, 0.07], head: [0.08, 0, 0.16] };
+    pose.armL = { s: [0.1, 0, -1.62], e: -0.14 + 0.04 * Math.sin(t * 5) };
+    pose.armR = { s: [0.04, 0, 0.2], e: -0.24 - 0.04 * Math.sin(t * 5) };
   } else {
-    pose = { ...poseIdle(t * 1.3, 1.2), torso: [-0.03, -0.12, 0.02], head: [-0.06, -0.16, 0.04] };
-    pose.armL = { s: [-0.34, 0, -0.36], e: -0.62 };
-    pose.armR = { s: [-0.3, 0, 0.38], e: -0.58 };
+    // Señala el teléfono (a la izquierda), gesto algo más bajo y relajado.
+    pose = { ...poseIdle(t * 1.3, 1.2), torso: [0.02, 0, 0.05], head: [0.06, 0, 0.12] };
+    pose.armL = { s: [0.08, 0, -1.42], e: -0.3 + 0.04 * Math.sin(t * 5) };
+    pose.armR = { s: [0.04, 0, 0.22], e: -0.22 };
   }
 
   return (

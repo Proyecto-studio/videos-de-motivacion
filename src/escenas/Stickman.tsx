@@ -1,4 +1,5 @@
 import React from "react";
+import * as THREE from "three";
 import { clamp, lerp } from "../theme";
 
 export type V3 = [number, number, number];
@@ -40,8 +41,8 @@ export const POSE_STAND: Pose = {
   pelvisY: 1.205,
   torso: V(0, 0, 0),
   head: V(0, 0, 0),
-  armL: { s: V(0.04, 0, -0.14), e: -0.18 },
-  armR: { s: V(0.04, 0, 0.14), e: -0.18 },
+  armL: { s: V(0.04, 0, -0.14), e: -0.1 },
+  armR: { s: V(0.04, 0, 0.14), e: -0.1 },
   legL: { h: V(0, 0, -0.045), k: 0.02 },
   legR: { h: V(0, 0, 0.045), k: 0.02 },
 };
@@ -51,8 +52,8 @@ export const POSE_STAND_FIRM: Pose = {
   pelvisY: 1.19,
   torso: V(-0.03, 0, 0),
   head: V(-0.04, 0, 0),
-  armL: { s: V(0.06, 0, -0.32), e: -0.45 },
-  armR: { s: V(0.06, 0, 0.32), e: -0.45 },
+  armL: { s: V(0.06, 0, -0.32), e: -0.22 },
+  armR: { s: V(0.06, 0, 0.32), e: -0.22 },
   legL: { h: V(0, 0, -0.16), k: 0.02 },
   legR: { h: V(0, 0, 0.16), k: 0.02 },
 };
@@ -142,8 +143,9 @@ export const poseWalk = (phase: number): Pose => {
     pelvisY: 1.172 + 0.024 * bob,
     torso: V(0.075, 0.075 * sw, 0.022 * sw),
     head: V(-0.03, -0.04 * sw, 0),
-    armL: { s: V(-0.44 * sw, 0, -0.14), e: -0.28 - 0.26 * Math.max(0, sw) },
-    armR: { s: V(0.44 * sw, 0, 0.14), e: -0.28 - 0.26 * Math.max(0, -sw) },
+    // En 2D el balanceo de brazos es suave: el codo flexiona en el plano.
+    armL: { s: V(-0.16 * sw, 0, -0.15), e: -0.12 - 0.26 * Math.max(0, sw) },
+    armR: { s: V(0.16 * sw, 0, 0.15), e: -0.12 - 0.26 * Math.max(0, -sw) },
     legL: { h: V(0.52 * sw, 0, -0.05), k: 0.08 + 0.62 * Math.max(0, -sw) },
     legR: { h: V(-0.52 * sw, 0, 0.05), k: 0.08 + 0.62 * Math.max(0, sw) },
   };
@@ -156,8 +158,8 @@ export const poseIdle = (t: number, amplitud = 1): Pose => {
     ...POSE_STAND,
     torso: V(0.01 + s * 0.5, Math.sin(t * 0.55) * 0.03, Math.sin(t * 0.8) * 0.012),
     head: V(-0.02 + s, Math.sin(t * 0.45) * 0.04, 0),
-    armL: { s: V(0.04 + s, 0, -0.14 - Math.abs(s)), e: -0.20 + s },
-    armR: { s: V(0.04 - s, 0, 0.14 + Math.abs(s)), e: -0.20 - s },
+    armL: { s: V(0.04 + s, 0, -0.14 - Math.abs(s)), e: -0.12 + s },
+    armR: { s: V(0.04 - s, 0, 0.14 + Math.abs(s)), e: -0.12 - s },
   };
 };
 
@@ -175,9 +177,148 @@ export type StickmanProps = {
   visible?: boolean;
 };
 
+// ---------------------------------------------------------------------------
+// Stickman 2D plano
+//
+// La animación sigue viviendo en las poses 3D (walk, idle, sentado, héroe…).
+// Calculamos las articulaciones con la misma jerarquía y las dibujamos como
+// barras y círculos planos. La profundidad Z se convierte en un pequeño
+// desplazamiento horizontal para conservar el gesto de las piernas al caminar
+// o al estar sentado, pero el personaje siempre se ve como un dibujo 2D.
+// ---------------------------------------------------------------------------
+
+type Punto2 = { x: number; y: number };
+
+const PROFUNDIDAD_X = 0.72;
+const CONTORNO = "#241b14";
+const ORDEN_BASE = 1000;
+
+const quat = (e: V3) => new THREE.Quaternion().setFromEuler(new THREE.Euler(e[0], e[1], e[2], "XYZ"));
+const vec = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+
+/** Proyecta el punto 3D de la pose al plano 2D del dibujo. */
+const plano = (p: THREE.Vector3): Punto2 => ({
+  x: p.x + p.z * PROFUNDIDAD_X,
+  y: p.y,
+});
+
+/** Gira un vector 2D un ángulo (radianes, CCW positivo). */
+const girar2 = (x: number, y: number, ang: number): Punto2 => ({
+  x: x * Math.cos(ang) - y * Math.sin(ang),
+  y: x * Math.sin(ang) + y * Math.cos(ang),
+});
+
 /**
- * Stickman 3D minimalista: esfera (cabeza) + cápsulas (tronco, brazos, piernas).
- * Sin cara, como las referencias. Todas las articulaciones se interpolan con Pose.
+ * Antebrazo 2D: parte del codo y flexiona dentro del plano. En 3D el codo
+ * giraba en profundidad y al proyectarlo parecía que el brazo se estiraba
+ * hacia un lado; flexionando en el plano el gesto se lee de frente.
+ * Izquierda (lado -1) flexiona CCW; derecha (lado 1) flexiona CW.
+ */
+const antebrazo2D = (hombro: Punto2, codo: Punto2, e: number, lado: -1 | 1): Punto2 => {
+  const dx = codo.x - hombro.x;
+  const dy = codo.y - hombro.y;
+  const L = Math.hypot(dx, dy) || 1;
+  const ang = (lado < 0 ? 1 : -1) * -e;
+  const r = girar2(dx / L, dy / L, ang);
+  return { x: codo.x + r.x * 0.48, y: codo.y + r.y * 0.48 };
+};
+
+const Barra: React.FC<{
+  a: Punto2;
+  b: Punto2;
+  r: number;
+  color: string;
+  opacity: number;
+  orden: number;
+}> = ({ a, b, r, color, opacity, orden }) => {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const largo = Math.hypot(dx, dy);
+  if (largo < 0.001) return null;
+  const comun = {
+    position: [(a.x + b.x) / 2, (a.y + b.y) / 2, 0] as [number, number, number],
+    rotation: [0, 0, Math.atan2(dy, dx)] as [number, number, number],
+  };
+  const forma = (radio: number) => {
+    const h = largo / 2;
+    const s = new THREE.Shape();
+    s.moveTo(-h, -radio);
+    s.lineTo(h, -radio);
+    s.absarc(h, 0, radio, -Math.PI / 2, Math.PI / 2, false);
+    s.lineTo(-h, radio);
+    s.absarc(-h, 0, radio, Math.PI / 2, Math.PI * 1.5, false);
+    return s;
+  };
+  return (
+    <>
+      <mesh {...comun} renderOrder={ORDEN_BASE + orden}>
+        <shapeGeometry args={[forma(r + 0.014)]} />
+        <meshBasicMaterial
+          color={CONTORNO}
+          transparent
+          opacity={opacity * 0.72}
+          side={THREE.DoubleSide}
+          depthTest={false}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+      <mesh {...comun} renderOrder={ORDEN_BASE + orden + 0.5}>
+        <shapeGeometry args={[forma(r)]} />
+        <meshBasicMaterial
+          color={color}
+          transparent
+          opacity={opacity}
+          side={THREE.DoubleSide}
+          depthTest={false}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+    </>
+  );
+};
+
+const Circulo: React.FC<{
+  p: Punto2;
+  r: number;
+  color: string;
+  opacity: number;
+  orden: number;
+  sx?: number;
+  sy?: number;
+}> = ({ p, r, color, opacity, orden, sx = 1, sy = 1 }) => (
+  <>
+    <mesh position={[p.x, p.y, 0]} scale={[sx, sy, 1]} renderOrder={ORDEN_BASE + orden}>
+      <circleGeometry args={[r + 0.014, 28]} />
+      <meshBasicMaterial
+        color={CONTORNO}
+        transparent
+        opacity={opacity * 0.72}
+        side={THREE.DoubleSide}
+        depthTest={false}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </mesh>
+    <mesh position={[p.x, p.y, 0]} scale={[sx, sy, 1]} renderOrder={ORDEN_BASE + orden + 0.5}>
+      <circleGeometry args={[r, 28]} />
+      <meshBasicMaterial
+        color={color}
+        transparent
+        opacity={opacity}
+        side={THREE.DoubleSide}
+        depthTest={false}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </mesh>
+  </>
+);
+
+/**
+ * Stickman 2D: cabeza circular, torso y extremidades de barras planas con
+ * articulaciones solapadas. Sin cuello cilíndrico ni piezas flotantes.
  */
 export const Stickman: React.FC<StickmanProps> = ({
   pose,
@@ -187,125 +328,99 @@ export const Stickman: React.FC<StickmanProps> = ({
   color = "#f5f1e8",
   emissive = "#ffe9c4",
   emissiveIntensity = 0.16,
-  roughness = 0.42,
-  metalness = 0.04,
   opacity = 1,
   visible = true,
 }) => {
   if (!visible) return null;
-  const mat = (extra?: { dim?: number }) => (
-    <meshStandardMaterial
-      color={color}
-      emissive={emissive}
-      emissiveIntensity={emissiveIntensity * (extra?.dim ?? 1)}
-      roughness={roughness}
-      metalness={metalness}
-      transparent={opacity < 1}
-      opacity={opacity}
-      depthWrite={opacity >= 0.99}
-    />
-  );
+
+  const relleno = React.useMemo(() => {
+    const base = new THREE.Color(color);
+    const calido = new THREE.Color(emissive);
+    base.lerp(calido, clamp(emissiveIntensity * 0.45, 0, 0.28));
+    return `#${base.getHexString()}`;
+  }, [color, emissive, emissiveIntensity]);
+
+  const qTorso = quat(pose.torso);
+  const qHead = quat(pose.head);
+  const qBrazoL = quat(pose.armL.s);
+  const qBrazoR = quat(pose.armR.s);
+  const qPiernaL = quat(pose.legL.h);
+  const qPiernaR = quat(pose.legR.h);
+  const qRodillaL = quat([pose.legL.k, 0, 0]);
+  const qRodillaR = quat([pose.legR.k, 0, 0]);
+
+  const origen = vec(0, pose.pelvisY, 0);
+  const pelvis3 = origen.clone().add(vec(0, 0.02, 0));
+  const pecho3 = origen.clone().add(vec(0, 1.04, 0).applyQuaternion(qTorso));
+  const pivoteCabeza3 = origen.clone().add(vec(0, 1.02, 0).applyQuaternion(qTorso));
+  const cabeza3 = pivoteCabeza3.clone().add(vec(0, 0.21, 0).applyQuaternion(qHead).applyQuaternion(qTorso));
+
+  // En 2D los hombros van pegados al borde del torso: si se separan como en
+  // 3D (donde la profundidad los escondía) los brazos parecen flotar.
+  const hombroL3 = origen.clone().add(vec(-0.17, 0.66, 0).applyQuaternion(qTorso));
+  const hombroR3 = origen.clone().add(vec(0.17, 0.66, 0).applyQuaternion(qTorso));
+  const codoL3 = hombroL3.clone().add(vec(0, -0.48, 0).applyQuaternion(qBrazoL));
+  const codoR3 = hombroR3.clone().add(vec(0, -0.48, 0).applyQuaternion(qBrazoR));
+
+  const caderaL3 = origen.clone().add(vec(-0.15, -0.02, 0));
+  const caderaR3 = origen.clone().add(vec(0.15, -0.02, 0));
+  const rodillaL3 = caderaL3.clone().add(vec(0, -0.56, 0).applyQuaternion(qPiernaL));
+  const rodillaR3 = caderaR3.clone().add(vec(0, -0.56, 0).applyQuaternion(qPiernaR));
+  const tobilloL3 = rodillaL3.clone().add(vec(0, -0.56, 0).applyQuaternion(qRodillaL).applyQuaternion(qPiernaL));
+  const tobilloR3 = rodillaR3.clone().add(vec(0, -0.56, 0).applyQuaternion(qRodillaR).applyQuaternion(qPiernaR));
+
+  // La cabeza se apoya directamente sobre el torso: no hay una pieza de
+  // cuello independiente que pueda verse rara o flotante.
+  const pelvis = plano(pelvis3);
+  const pecho = plano(pecho3);
+  const cabeza = plano(cabeza3);
+
+  const hombroL = plano(hombroL3);
+  const hombroR = plano(hombroR3);
+  const codoL = plano(codoL3);
+  const codoR = plano(codoR3);
+  const manoL = antebrazo2D(hombroL, codoL, pose.armL.e, -1);
+  const manoR = antebrazo2D(hombroR, codoR, pose.armR.e, 1);
+
+  const caderaL = plano(caderaL3);
+  const caderaR = plano(caderaR3);
+  const rodillaL = plano(rodillaL3);
+  const rodillaR = plano(rodillaR3);
+  const tobilloL = plano(tobilloL3);
+  const tobilloR = plano(tobilloR3);
 
   return (
-    <group position={position} rotation={rotation} scale={scale}>
-      <group position={[0, pose.pelvisY, 0]}>
-        {/* pelvis */}
-        <mesh position={[0, 0.02, 0]}>
-          <sphereGeometry args={[0.195, 20, 14]} />
-          {mat()}
-        </mesh>
+    // Billboards: el dibujo siempre mira a cámara. Girarlo en Y lo escorzaba
+    // (la cabeza pasaba de círculo a óvalo), así que solo se aplica la
+    // inclinación en el plano (Z).
+    <group position={position} rotation={[0, 0, rotation[2]]} scale={scale}>
+      {/* piernas: primero la izquierda (más lejana) y luego la derecha */}
+      <Barra a={caderaL} b={rodillaL} r={0.1} color={relleno} opacity={opacity} orden={18} />
+      <Barra a={rodillaL} b={tobilloL} r={0.094} color={relleno} opacity={opacity} orden={19} />
+      <Circulo p={tobilloL} r={0.095} color={relleno} opacity={opacity} orden={20} sx={1.5} sy={0.82} />
 
-        {/* pierna izquierda (x negativa) */}
-        <group position={[-0.15, -0.02, 0]} rotation={pose.legL.h}>
-          <mesh position={[0, -0.28, 0]}>
-            <capsuleGeometry args={[0.094, 0.37, 5, 12]} />
-            {mat()}
-          </mesh>
-          <group position={[0, -0.56, 0]} rotation={[pose.legL.k, 0, 0]}>
-            <mesh position={[0, -0.28, 0]}>
-              <capsuleGeometry args={[0.088, 0.38, 5, 12]} />
-              {mat()}
-            </mesh>
-            <mesh position={[0, -0.54, 0.1]} rotation={[Math.PI / 2, 0, 0]}>
-              <capsuleGeometry args={[0.085, 0.2, 5, 12]} />
-              {mat()}
-            </mesh>
-          </group>
-        </group>
+      <Barra a={caderaR} b={rodillaR} r={0.1} color={relleno} opacity={opacity} orden={21} />
+      <Barra a={rodillaR} b={tobilloR} r={0.094} color={relleno} opacity={opacity} orden={22} />
+      <Circulo p={tobilloR} r={0.095} color={relleno} opacity={opacity} orden={23} sx={1.5} sy={0.82} />
 
-        {/* pierna derecha (x positiva) */}
-        <group position={[0.15, -0.02, 0]} rotation={pose.legR.h}>
-          <mesh position={[0, -0.28, 0]}>
-            <capsuleGeometry args={[0.094, 0.37, 5, 12]} />
-            {mat()}
-          </mesh>
-          <group position={[0, -0.56, 0]} rotation={[pose.legR.k, 0, 0]}>
-            <mesh position={[0, -0.28, 0]}>
-              <capsuleGeometry args={[0.088, 0.38, 5, 12]} />
-              {mat()}
-            </mesh>
-            <mesh position={[0, -0.54, 0.1]} rotation={[Math.PI / 2, 0, 0]}>
-              <capsuleGeometry args={[0.085, 0.2, 5, 12]} />
-              {mat()}
-            </mesh>
-          </group>
-        </group>
+      {/* pelvis y torso */}
+      <Circulo p={pelvis} r={0.2} color={relleno} opacity={opacity} orden={25} />
+      <Barra a={pelvis} b={pecho} r={0.18} color={relleno} opacity={opacity} orden={30} />
+      <Circulo p={pecho} r={0.18} color={relleno} opacity={opacity} orden={31} />
 
-        {/* tronco, cabeza y brazos */}
-        <group rotation={pose.torso}>
-          <mesh position={[0, 0.38, 0]}>
-            <capsuleGeometry args={[0.185, 0.5, 6, 16]} />
-            {mat()}
-          </mesh>
-          <mesh position={[0, 0.86, 0]}>
-            <capsuleGeometry args={[0.105, 0.12, 5, 12]} />
-            {mat()}
-          </mesh>
+      {/* brazos: izquierdo detrás, derecho delante; el hombro se funde con el torso */}
+      <Circulo p={hombroL} r={0.1} color={relleno} opacity={opacity} orden={34} />
+      <Circulo p={hombroR} r={0.1} color={relleno} opacity={opacity} orden={34} />
+      <Barra a={hombroL} b={codoL} r={0.088} color={relleno} opacity={opacity} orden={36} />
+      <Barra a={codoL} b={manoL} r={0.082} color={relleno} opacity={opacity} orden={37} />
+      <Circulo p={manoL} r={0.1} color={relleno} opacity={opacity} orden={39} />
 
-          <group position={[0, 1.02, 0]} rotation={pose.head}>
-            <mesh position={[0, 0.21, 0]}>
-              <sphereGeometry args={[0.27, 24, 18]} />
-              {mat()}
-            </mesh>
-          </group>
+      <Barra a={hombroR} b={codoR} r={0.088} color={relleno} opacity={opacity} orden={41} />
+      <Barra a={codoR} b={manoR} r={0.082} color={relleno} opacity={opacity} orden={42} />
+      <Circulo p={manoR} r={0.1} color={relleno} opacity={opacity} orden={44} />
 
-          {/* brazo izquierdo */}
-          <group position={[-0.25, 0.68, 0]} rotation={pose.armL.s}>
-            <mesh position={[0, -0.24, 0]}>
-              <capsuleGeometry args={[0.082, 0.32, 5, 12]} />
-              {mat()}
-            </mesh>
-            <group position={[0, -0.48, 0]} rotation={[pose.armL.e, 0, 0]}>
-              <mesh position={[0, -0.23, 0]}>
-                <capsuleGeometry args={[0.076, 0.3, 5, 12]} />
-                {mat()}
-              </mesh>
-              <mesh position={[0, -0.48, 0]}>
-                <sphereGeometry args={[0.1, 16, 12]} />
-                {mat()}
-              </mesh>
-            </group>
-          </group>
-
-          {/* brazo derecho */}
-          <group position={[0.25, 0.68, 0]} rotation={pose.armR.s}>
-            <mesh position={[0, -0.24, 0]}>
-              <capsuleGeometry args={[0.082, 0.32, 5, 12]} />
-              {mat()}
-            </mesh>
-            <group position={[0, -0.48, 0]} rotation={[pose.armR.e, 0, 0]}>
-              <mesh position={[0, -0.23, 0]}>
-                <capsuleGeometry args={[0.076, 0.3, 5, 12]} />
-                {mat()}
-              </mesh>
-              <mesh position={[0, -0.48, 0]}>
-                <sphereGeometry args={[0.1, 16, 12]} />
-                {mat()}
-              </mesh>
-            </group>
-          </group>
-        </group>
-      </group>
+      {/* cabeza */}
+      <Circulo p={cabeza} r={0.275} color={relleno} opacity={opacity} orden={50} />
     </group>
   );
 };

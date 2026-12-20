@@ -1,0 +1,32 @@
+{
+  "name": "videos-de-motivacion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Videos de Motivación · short vertical 9:16 con stickman 3D, escenarios low-poly e infografías (Remotion + Three.js), voz, música y render automático.",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "tsc",
+    "audio": "python scripts/build_audio.py",
+    "audio:force": "python scripts/build_audio.py --force",
+    "render": "remotion render src/index.ts motivacion-short out/motivacion-short.mp4 --gl=swangle --concurrency=2 --crf=18",
+    "render:angle": "remotion render out/bundle motivacion-short out/motivacion-short.mp4 --gl=angle --concurrency=2 --crf=18",
+    "bundle": "remotion bundle src/index.ts --out-dir=out/bundle",
+    "poster": "remotion still src/index.ts motivacion-short out/poster.jpg --frame=980 --gl=swangle"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.130",
+    "@remotion/three": "^4.0.130",
+    "three": "^0.170.0",
+    "@react-three/fiber": "^8.16.0",
+    "@react-three/drei": "^9.105.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.170.0",
+    "@remotion/cli": "^4.0.130"
+  }
+}

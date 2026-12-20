@@ -1,0 +1,868 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "marca": "proyecto-studio.com",
+  "total": 57.833,
+  "totalFrames": 1735,
+  "shots": [
+    {
+      "id": "s01",
+      "tipo": "gancho",
+      "startFrame": 0,
+      "durFrame": 67,
+      "start": 0.0,
+      "dur": 2.233,
+      "sub": "Nadie viene a *salvarte*.",
+      "linea": "g01",
+      "voz": {
+        "start": 0.45,
+        "dur": 1.25
+      }
+    },
+    {
+      "id": "s02",
+      "tipo": "espera",
+      "startFrame": 67,
+      "durFrame": 55,
+      "start": 2.233,
+      "dur": 1.833,
+      "sub": "Ni el *momento perfecto*.",
+      "linea": "g02a",
+      "voz": {
+        "start": 2.513,
+        "dur": 1.259
+      },
+      "indice": 0
+    },
+    {
+      "id": "s03",
+      "tipo": "espera",
+      "startFrame": 122,
+      "durFrame": 41,
+      "start": 4.067,
+      "dur": 1.367,
+      "sub": "Ni la *motivación*.",
+      "linea": "g02b",
+      "voz": {
+        "start": 4.287,
+        "dur": 0.917
+      },
+      "indice": 1
+    },
+    {
+      "id": "s04",
+      "tipo": "espera",
+      "startFrame": 163,
+      "durFrame": 82,
+      "start": 5.433,
+      "dur": 2.733,
+      "sub": "Ni esa *señal* que sigues esperando.",
+      "linea": "g02c",
+      "voz": {
+        "start": 5.683,
+        "dur": 1.904
+      },
+      "indice": 2
+    },
+    {
+      "id": "s05",
+      "tipo": "tiempo",
+      "startFrame": 245,
+      "durFrame": 87,
+      "start": 8.167,
+      "dur": 2.9,
+      "sub": "Mientras tanto, la vida *no se detiene*.",
+      "linea": "g03",
+      "voz": {
+        "start": 8.467,
+        "dur": 2.166
+      }
+    },
+    {
+      "id": "s06",
+      "tipo": "comparativa",
+      "startFrame": 332,
+      "durFrame": 131,
+      "start": 11.067,
+      "dur": 4.367,
+      "sub": "Cada día que dudas, es un día que le regalas a quien *sí se atrevió*.",
+      "linea": "g04",
+      "voz": {
+        "start": 11.427,
+        "dur": 3.519
+      }
+    },
+    {
+      "id": "s07",
+      "tipo": "disciplina",
+      "startFrame": 463,
+      "durFrame": 66,
+      "start": 15.433,
+      "dur": 2.2,
+      "sub": "La disciplina *no es fuerza*.",
+      "linea": "g05",
+      "voz": {
+        "start": 15.733,
+        "dur": 1.496
+      }
+    },
+    {
+      "id": "s08",
+      "tipo": "ganas",
+      "startFrame": 529,
+      "durFrame": 101,
+      "start": 17.633,
+      "dur": 3.367,
+      "sub": "Es la *decisión* que tomas cuando las ganas ya se fueron.",
+      "linea": "g06",
+      "voz": {
+        "start": 17.933,
+        "dur": 2.648
+      }
+    },
+    {
+      "id": "s09",
+      "tipo": "listo",
+      "startFrame": 630,
+      "durFrame": 69,
+      "start": 21.0,
+      "dur": 2.3,
+      "sub": "No necesitas *sentirte listo*.",
+      "linea": "g07",
+      "voz": {
+        "start": 21.3,
+        "dur": 1.587
+      }
+    },
+    {
+      "id": "s10",
+      "tipo": "empezar",
+      "startFrame": 699,
+      "durFrame": 79,
+      "start": 23.3,
+      "dur": 2.633,
+      "sub": "Necesitas *empezar* antes de estarlo.",
+      "linea": "g08",
+      "voz": {
+        "start": 23.58,
+        "dur": 1.928
+      }
+    },
+    {
+      "id": "s11",
+      "tipo": "paso",
+      "startFrame": 778,
+      "durFrame": 43,
+      "start": 25.933,
+      "dur": 1.433,
+      "sub": "*Cinco minutos*.",
+      "linea": "g09a",
+      "voz": {
+        "start": 26.153,
+        "dur": 0.972
+      },
+      "indice": 0
+    },
+    {
+      "id": "s12",
+      "tipo": "paso",
+      "startFrame": 821,
+      "durFrame": 35,
+      "start": 27.367,
+      "dur": 1.167,
+      "sub": "*Una página*.",
+      "linea": "g09b",
+      "voz": {
+        "start": 27.567,
+        "dur": 0.718
+      },
+      "indice": 1
+    },
+    {
+      "id": "s13",
+      "tipo": "paso",
+      "startFrame": 856,
+      "durFrame": 39,
+      "start": 28.533,
+      "dur": 1.3,
+      "sub": "*Una llamada*.",
+      "linea": "g09c",
+      "voz": {
+        "start": 28.733,
+        "dur": 0.713
+      },
+      "indice": 2
+    },
+    {
+      "id": "s14",
+      "tipo": "escalera",
+      "startFrame": 895,
+      "durFrame": 121,
+      "start": 29.833,
+      "dur": 4.033,
+      "sub": "Así se construye: un paso pequeño, *todos los días*.",
+      "linea": "g10",
+      "voz": {
+        "start": 30.153,
+        "dur": 3.219
+      }
+    },
+    {
+      "id": "s15",
+      "tipo": "caida",
+      "startFrame": 1016,
+      "durFrame": 111,
+      "start": 33.867,
+      "dur": 3.7,
+      "sub": "Vas a fallar. Vas a querer *rendirte*.",
+      "linea": "g11",
+      "voz": {
+        "start": 34.187,
+        "dur": 2.837
+      }
+    },
+    {
+      "id": "s16",
+      "tipo": "futuro",
+      "startFrame": 1127,
+      "durFrame": 125,
+      "start": 37.567,
+      "dur": 4.167,
+      "sub": "Pero rendirte hoy es robarle el futuro a quien *podrías llegar a ser*.",
+      "linea": "g12",
+      "voz": {
+        "start": 37.917,
+        "dur": 3.3
+      }
+    },
+    {
+      "id": "s17",
+      "tipo": "levanta",
+      "startFrame": 1252,
+      "durFrame": 175,
+      "start": 41.733,
+      "dur": 5.833,
+      "sub": "Levanta la cabeza. Sacúdete el polvo. *Da el siguiente paso*.",
+      "linea": "g13",
+      "voz": {
+        "start": 42.083,
+        "dur": 4.995
+      }
+    },
+    {
+      "id": "s18",
+      "tipo": "poder1",
+      "startFrame": 1427,
+      "durFrame": 65,
+      "start": 47.567,
+      "dur": 2.167,
+      "sub": "Porque nadie viene a *salvarte*...",
+      "linea": "g14",
+      "voz": {
+        "start": 47.887,
+        "dur": 1.425
+      }
+    },
+    {
+      "id": "s19",
+      "tipo": "poder2",
+      "startFrame": 1492,
+      "durFrame": 81,
+      "start": 49.733,
+      "dur": 2.7,
+      "sub": "...y ese es tu *mayor poder*.",
+      "linea": "g15",
+      "voz": {
+        "start": 50.133,
+        "dur": 1.355
+      }
+    },
+    {
+      "id": "s20",
+      "tipo": "final",
+      "startFrame": 1573,
+      "durFrame": 162,
+      "start": 52.433,
+      "dur": 5.4,
+      "sub": "*Empieza hoy*.",
+      "linea": "g16",
+      "voz": {
+        "start": 52.883,
+        "dur": 0.758
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "g01",
+      "shot": "s01",
+      "who": "voz",
+      "text": "Nadie viene a salvarte.",
+      "start": 0.45,
+      "dur": 1.25
+    },
+    {
+      "id": "g02a",
+      "shot": "s02",
+      "who": "voz",
+      "text": "Ni el momento perfecto.",
+      "start": 2.513,
+      "dur": 1.259
+    },
+    {
+      "id": "g02b",
+      "shot": "s03",
+      "who": "voz",
+      "text": "Ni la motivación.",
+      "start": 4.287,
+      "dur": 0.917
+    },
+    {
+      "id": "g02c",
+      "shot": "s04",
+      "who": "voz",
+      "text": "Ni esa señal que sigues esperando.",
+      "start": 5.683,
+      "dur": 1.904
+    },
+    {
+      "id": "g03",
+      "shot": "s05",
+      "who": "voz",
+      "text": "Mientras tanto, la vida no se detiene.",
+      "start": 8.467,
+      "dur": 2.166
+    },
+    {
+      "id": "g04",
+      "shot": "s06",
+      "who": "voz",
+      "text": "Cada día que dudas, es un día que le regalas a quien sí se atrevió.",
+      "start": 11.427,
+      "dur": 3.519
+    },
+    {
+      "id": "g05",
+      "shot": "s07",
+      "who": "voz",
+      "text": "La disciplina no es fuerza.",
+      "start": 15.733,
+      "dur": 1.496
+    },
+    {
+      "id": "g06",
+      "shot": "s08",
+      "who": "voz",
+      "text": "Es la decisión que tomas cuando las ganas ya se fueron.",
+      "start": 17.933,
+      "dur": 2.648
+    },
+    {
+      "id": "g07",
+      "shot": "s09",
+      "who": "voz",
+      "text": "No necesitas sentirte listo.",
+      "start": 21.3,
+      "dur": 1.587
+    },
+    {
+      "id": "g08",
+      "shot": "s10",
+      "who": "voz",
+      "text": "Necesitas empezar antes de estarlo.",
+      "start": 23.58,
+      "dur": 1.928
+    },
+    {
+      "id": "g09a",
+      "shot": "s11",
+      "who": "voz",
+      "text": "Cinco minutos.",
+      "start": 26.153,
+      "dur": 0.972
+    },
+    {
+      "id": "g09b",
+      "shot": "s12",
+      "who": "voz",
+      "text": "Una página.",
+      "start": 27.567,
+      "dur": 0.718
+    },
+    {
+      "id": "g09c",
+      "shot": "s13",
+      "who": "voz",
+      "text": "Una llamada.",
+      "start": 28.733,
+      "dur": 0.713
+    },
+    {
+      "id": "g10",
+      "shot": "s14",
+      "who": "voz",
+      "text": "Así se construye: un paso pequeño, todos los días.",
+      "start": 30.153,
+      "dur": 3.219
+    },
+    {
+      "id": "g11",
+      "shot": "s15",
+      "who": "voz",
+      "text": "Vas a fallar. Vas a querer rendirte.",
+      "start": 34.187,
+      "dur": 2.837
+    },
+    {
+      "id": "g12",
+      "shot": "s16",
+      "who": "voz",
+      "text": "Pero rendirte hoy es robarle el futuro a quien podrías llegar a ser.",
+      "start": 37.917,
+      "dur": 3.3
+    },
+    {
+      "id": "g13",
+      "shot": "s17",
+      "who": "voz",
+      "text": "Levanta la cabeza. Sacúdete el polvo. Da el siguiente paso.",
+      "start": 42.083,
+      "dur": 4.995
+    },
+    {
+      "id": "g14",
+      "shot": "s18",
+      "who": "voz",
+      "text": "Porque nadie viene a salvarte...",
+      "start": 47.887,
+      "dur": 1.425
+    },
+    {
+      "id": "g15",
+      "shot": "s19",
+      "who": "voz",
+      "text": "...y ese es tu mayor poder.",
+      "start": 50.133,
+      "dur": 1.355
+    },
+    {
+      "id": "g16",
+      "shot": "s20",
+      "who": "voz",
+      "text": "Empieza hoy.",
+      "start": 52.883,
+      "dur": 0.758
+    }
+  ],
+  "sfx": [
+    {
+      "tipo": "whoosh",
+      "start": 2.233,
+      "gain": 0.78
+    },
+    {
+      "tipo": "pop",
+      "start": 2.433,
+      "gain": 0.9
+    },
+    {
+      "tipo": "whoosh",
+      "start": 4.067,
+      "gain": 0.78
+    },
+    {
+      "tipo": "pop",
+      "start": 4.267,
+      "gain": 0.9
+    },
+    {
+      "tipo": "whoosh",
+      "start": 5.433,
+      "gain": 0.78
+    },
+    {
+      "tipo": "pop",
+      "start": 5.633,
+      "gain": 0.9
+    },
+    {
+      "tipo": "whoosh",
+      "start": 8.167,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 8.447,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 8.547,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 8.647,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 8.747,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 8.847,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 8.947,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.047,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.147,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.247,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.347,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.447,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.547,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.647,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.747,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.847,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 9.947,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 10.047,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 10.147,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 10.247,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 10.347,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 10.447,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 10.547,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 10.647,
+      "gain": 0.55
+    },
+    {
+      "tipo": "whoosh",
+      "start": 11.067,
+      "gain": 0.55
+    },
+    {
+      "tipo": "impact",
+      "start": 11.347,
+      "gain": 0.55
+    },
+    {
+      "tipo": "step",
+      "start": 11.367,
+      "gain": 0.6
+    },
+    {
+      "tipo": "whoosh",
+      "start": 15.433,
+      "gain": 0.55
+    },
+    {
+      "tipo": "impact",
+      "start": 15.693,
+      "gain": 0.85
+    },
+    {
+      "tipo": "whoosh",
+      "start": 17.633,
+      "gain": 0.55
+    },
+    {
+      "tipo": "pop",
+      "start": 17.873,
+      "gain": 0.8
+    },
+    {
+      "tipo": "fallo",
+      "start": 19.721,
+      "gain": 0.55
+    },
+    {
+      "tipo": "whoosh",
+      "start": 21.0,
+      "gain": 0.55
+    },
+    {
+      "tipo": "pop",
+      "start": 21.24,
+      "gain": 0.8
+    },
+    {
+      "tipo": "fallo",
+      "start": 22.518,
+      "gain": 0.5
+    },
+    {
+      "tipo": "whoosh",
+      "start": 23.3,
+      "gain": 0.55
+    },
+    {
+      "tipo": "ding",
+      "start": 24.12,
+      "gain": 0.8
+    },
+    {
+      "tipo": "step",
+      "start": 24.158,
+      "gain": 0.7
+    },
+    {
+      "tipo": "whoosh",
+      "start": 25.933,
+      "gain": 0.78
+    },
+    {
+      "tipo": "pop",
+      "start": 26.093,
+      "gain": 1.0
+    },
+    {
+      "tipo": "step",
+      "start": 26.251,
+      "gain": 0.75
+    },
+    {
+      "tipo": "ding",
+      "start": 26.299,
+      "gain": 0.55
+    },
+    {
+      "tipo": "whoosh",
+      "start": 27.367,
+      "gain": 0.78
+    },
+    {
+      "tipo": "pop",
+      "start": 27.527,
+      "gain": 1.0
+    },
+    {
+      "tipo": "step",
+      "start": 27.638,
+      "gain": 0.75
+    },
+    {
+      "tipo": "ding",
+      "start": 27.674,
+      "gain": 0.55
+    },
+    {
+      "tipo": "whoosh",
+      "start": 28.533,
+      "gain": 0.78
+    },
+    {
+      "tipo": "pop",
+      "start": 28.693,
+      "gain": 1.0
+    },
+    {
+      "tipo": "step",
+      "start": 28.805,
+      "gain": 0.75
+    },
+    {
+      "tipo": "ring",
+      "start": 28.873,
+      "gain": 0.75
+    },
+    {
+      "tipo": "whoosh",
+      "start": 29.833,
+      "gain": 0.55
+    },
+    {
+      "tipo": "step",
+      "start": 30.053,
+      "gain": 0.65
+    },
+    {
+      "tipo": "step",
+      "start": 30.553,
+      "gain": 0.55
+    },
+    {
+      "tipo": "step",
+      "start": 31.113,
+      "gain": 0.48000000000000004
+    },
+    {
+      "tipo": "step",
+      "start": 31.673,
+      "gain": 0.41000000000000003
+    },
+    {
+      "tipo": "sparkle",
+      "start": 33.272,
+      "gain": 0.45
+    },
+    {
+      "tipo": "whoosh",
+      "start": 33.867,
+      "gain": 0.55
+    },
+    {
+      "tipo": "impact",
+      "start": 34.147,
+      "gain": 0.95
+    },
+    {
+      "tipo": "fallo",
+      "start": 34.287,
+      "gain": 0.55
+    },
+    {
+      "tipo": "whoosh",
+      "start": 37.567,
+      "gain": 0.55
+    },
+    {
+      "tipo": "tick",
+      "start": 37.867,
+      "gain": 0.7
+    },
+    {
+      "tipo": "whoosh",
+      "start": 41.733,
+      "gain": 0.55
+    },
+    {
+      "tipo": "riser",
+      "start": 43.133,
+      "dur": 1.05,
+      "gain": 0.65
+    },
+    {
+      "tipo": "sparkle",
+      "start": 44.3,
+      "gain": 0.5
+    },
+    {
+      "tipo": "step",
+      "start": 46.283,
+      "gain": 0.75
+    },
+    {
+      "tipo": "whoosh",
+      "start": 47.567,
+      "gain": 0.55
+    },
+    {
+      "tipo": "impact",
+      "start": 47.867,
+      "gain": 0.7
+    },
+    {
+      "tipo": "whoosh",
+      "start": 49.733,
+      "gain": 0.78
+    },
+    {
+      "tipo": "riser",
+      "start": 48.783,
+      "dur": 1.25,
+      "gain": 0.7
+    },
+    {
+      "tipo": "impact",
+      "start": 50.033,
+      "gain": 1.15
+    },
+    {
+      "tipo": "sparkle",
+      "start": 50.073,
+      "gain": 0.9
+    },
+    {
+      "tipo": "whoosh",
+      "start": 52.433,
+      "gain": 0.78
+    },
+    {
+      "tipo": "riser",
+      "start": 51.583,
+      "dur": 1.1,
+      "gain": 0.6
+    },
+    {
+      "tipo": "impact",
+      "start": 52.683,
+      "gain": 1.0
+    },
+    {
+      "tipo": "sparkle",
+      "start": 52.733,
+      "gain": 0.85
+    }
+  ]
+}

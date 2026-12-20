@@ -89,8 +89,8 @@ npm run poster         # still del frame 980 → out/poster.jpg
 ```
 
 En Windows sin GPU dedicada conviene `--gl=angle` (usa D3D11/ANGLE y va bastante más rápido que
-`swangle` en esta máquina): el render completo a 1080×1920 con `--concurrency=2` tarda ~25 min.
-En GitHub Actions (Linux sin GPU) se usa `swangle`, que tarda ~8 min.
+`swangle` en esta máquina): el render completo a 1080×1920 con `--concurrency=2` tarda ~25–30 min.
+En GitHub Actions (Linux sin GPU) se usa `swangle`, que tarda ~10–12 min.
 
 ## Cómo funciona la animación
 
@@ -114,7 +114,7 @@ En GitHub Actions (Linux sin GPU) se usa `swangle`, que tarda ~8 min.
 (*Actions → Render short → Run workflow*):
 
 1. Instala dependencias, comprueba tipos (`tsc --noEmit`) y asegura el navegador de Remotion.
-2. Renderiza `motivacion-short` a 1080×1920 con `--gl=swangle` (~8 min).
+2. Renderiza `motivacion-short` a 1080×1920 con `--gl=swangle` (~10–12 min).
 3. Genera el póster (frame 980) y copia el SRT a `entrega/`.
 4. Sube el artefacto `motivacion-short` (vídeo, póster y SRT).
 5. Opcional: si defines los secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`, crea una copia

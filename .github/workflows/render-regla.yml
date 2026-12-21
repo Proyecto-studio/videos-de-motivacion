@@ -44,7 +44,7 @@ jobs:
       - name: Póster y subtítulos
         run: |
           npx remotion still src/index.ts regla-10-minutos entrega/poster-regla.jpg \
-            --frame=1010 --gl=swangle --image-format=jpeg --jpeg-quality=86
+            --frame=2550 --gl=swangle --image-format=jpeg --jpeg-quality=86
           cp out/regla-10-minutos.srt entrega/regla-10-minutos.srt
           ls -lh entrega/regla-10-minutos.mp4 entrega/poster-regla.jpg entrega/regla-10-minutos.srt
 

@@ -32,7 +32,7 @@ export const easeInOut = (x: number) => {
 
 /** Progreso 0→1 de un tramo de frames. */
 export const tramo = (frame: number, desde: number, hasta: number) =>
-  recorte((frame - desde) / Math.max(1, hasta - desde));
+  recorte((frame - desde) / Math.max(0.0001, hasta - desde));
 
 /** Aparición con desplazamiento y opacidad. */
 export const aparece = (frame: number, desde: number, dur = 12) => {

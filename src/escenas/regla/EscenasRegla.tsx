@@ -111,6 +111,14 @@ const Frasco: React.FC<{
           <stop offset="100%" stopColor={COL.oroOscuro} />
         </linearGradient>
       </defs>
+      <rect
+        x={6}
+        y={bodyY}
+        width={w - 12}
+        height={bodyH - 6}
+        rx={32}
+        fill="rgba(12,13,19,0.45)"
+      />
       <g clipPath={`url(#clip-${id})`}>
         <rect x={0} y={bodyY + bodyH - fillH} width={w} height={fillH} fill={`url(#grad-${id})`} opacity={0.97} />
         {fillH > 10 && (
@@ -135,7 +143,7 @@ const Frasco: React.FC<{
         width={w - 12}
         height={bodyH - 6}
         rx={32}
-        fill="rgba(12,13,19,0.42)"
+        fill="none"
         stroke={COL.marfil}
         strokeWidth={5}
         opacity={0.92}
@@ -975,12 +983,12 @@ const S07Factura: React.FC = () => {
         style={{
           position: "absolute",
           left: 168,
-          top: 1010,
+          top: 1072,
           width: 744,
           padding: "24px 30px",
           border: `7px solid ${COL.oro}`,
           borderRadius: 18,
-          background: "rgba(10,9,7,0.72)",
+          background: "rgba(12,10,7,0.86)",
           textAlign: "center",
           opacity: sello.op,
           transform: `rotate(-7deg) scale(${0.9 + sello.esc * 0.1})`,

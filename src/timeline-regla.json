@@ -1,0 +1,646 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "marca": "1% más exitoso cada día",
+  "total": 87.933,
+  "totalFrames": 2638,
+  "shots": [
+    {
+      "id": "s01",
+      "tipo": "gancho",
+      "startFrame": 0,
+      "durFrame": 157,
+      "start": 0.0,
+      "dur": 5.233,
+      "sub": "Nadie te dice esto: la razón por la que sigues *estancado* no es porque ganes poco.",
+      "linea": "r01",
+      "voz": {
+        "start": 0.5,
+        "dur": 4.348
+      }
+    },
+    {
+      "id": "s02",
+      "tipo": "gancho2",
+      "startFrame": 157,
+      "durFrame": 114,
+      "start": 5.233,
+      "dur": 3.8,
+      "sub": "Es por lo que haces en los *primeros diez minutos* después de cobrar.",
+      "linea": "r02",
+      "voz": {
+        "start": 5.513,
+        "dur": 3.004
+      }
+    },
+    {
+      "id": "s03",
+      "tipo": "problema",
+      "startFrame": 271,
+      "durFrame": 135,
+      "start": 9.033,
+      "dur": 4.5,
+      "sub": "La mayoría trabaja duro todo el mes para pagar las cuentas de *todos los demás*.",
+      "linea": "r03",
+      "voz": {
+        "start": 9.353,
+        "dur": 3.773
+      }
+    },
+    {
+      "id": "s04",
+      "tipo": "gastos",
+      "startFrame": 406,
+      "durFrame": 146,
+      "start": 13.533,
+      "dur": 4.867,
+      "sub": "El alquiler, los servicios, los gustos, las salidas... y las *deudas*.",
+      "linea": "r04",
+      "voz": {
+        "start": 13.773,
+        "dur": 4.282
+      }
+    },
+    {
+      "id": "s05",
+      "tipo": "problema2",
+      "startFrame": 552,
+      "durFrame": 168,
+      "start": 18.4,
+      "dur": 5.6,
+      "sub": "Y si al final sobra algo, recién ahí piensan en su futuro. Casi *nunca* sobra.",
+      "linea": "r05",
+      "voz": {
+        "start": 18.68,
+        "dur": 4.936
+      }
+    },
+    {
+      "id": "s06",
+      "tipo": "loop",
+      "startFrame": 720,
+      "durFrame": 176,
+      "start": 24.0,
+      "dur": 5.867,
+      "sub": "Mientras más ganas, más gastas. Y terminas atrapado en una *carrera sin salida*.",
+      "linea": "r06",
+      "voz": {
+        "start": 24.32,
+        "dur": 5.099
+      }
+    },
+    {
+      "id": "s07",
+      "tipo": "factura",
+      "startFrame": 896,
+      "durFrame": 180,
+      "start": 29.867,
+      "dur": 6.0,
+      "sub": "Quienes construyen éxito real juegan con otras reglas: se tratan como su *factura más importante*.",
+      "linea": "r07",
+      "voz": {
+        "start": 30.247,
+        "dur": 5.14
+      }
+    },
+    {
+      "id": "s08",
+      "tipo": "sistema",
+      "startFrame": 1076,
+      "durFrame": 154,
+      "start": 35.867,
+      "dur": 5.133,
+      "sub": "Aplica este sistema desde tu próximo pago. Sin importar cuánto *ganes*.",
+      "linea": "r08",
+      "voz": {
+        "start": 36.167,
+        "dur": 4.46
+      }
+    },
+    {
+      "id": "s09",
+      "tipo": "regla",
+      "startFrame": 1230,
+      "durFrame": 151,
+      "start": 41.0,
+      "dur": 5.033,
+      "sub": "Antes de gastar un solo centavo, separa automáticamente el *diez por ciento* para ti.",
+      "linea": "r09",
+      "voz": {
+        "start": 41.32,
+        "dur": 4.342
+      }
+    },
+    {
+      "id": "s10",
+      "tipo": "fondo",
+      "startFrame": 1381,
+      "durFrame": 217,
+      "start": 46.033,
+      "dur": 7.233,
+      "sub": "Si no te alcanza, empieza con el *cinco*. No es para vacaciones ni emergencias: es tu *fondo de libertad*.",
+      "linea": "r10",
+      "voz": {
+        "start": 46.333,
+        "dur": 6.485
+      }
+    },
+    {
+      "id": "s11",
+      "tipo": "basicos",
+      "startFrame": 1598,
+      "durFrame": 168,
+      "start": 53.267,
+      "dur": 5.6,
+      "sub": "Después paga tus gastos básicos. Y solo con lo que quede, *disfruta sin culpa*.",
+      "linea": "r11",
+      "voz": {
+        "start": 53.527,
+        "dur": 4.955
+      }
+    },
+    {
+      "id": "s12",
+      "tipo": "corte",
+      "startFrame": 1766,
+      "durFrame": 180,
+      "start": 58.867,
+      "dur": 6.0,
+      "sub": "Piénsalo: si mañana te bajaran el sueldo un *diez por ciento*, tendrías que adaptarte para vivir igual.",
+      "linea": "r12",
+      "voz": {
+        "start": 59.187,
+        "dur": 5.29
+      }
+    },
+    {
+      "id": "s13",
+      "tipo": "patrimonio",
+      "startFrame": 1946,
+      "durFrame": 233,
+      "start": 64.867,
+      "dur": 7.767,
+      "sub": "Hazlo hoy, pero a tu favor. Tu patrimonio crece en silencio, mes tras mes, sin depender de la *fuerza de voluntad*.",
+      "linea": "r13",
+      "voz": {
+        "start": 65.187,
+        "dur": 6.987
+      }
+    },
+    {
+      "id": "s14",
+      "tipo": "cierre",
+      "startFrame": 2179,
+      "durFrame": 151,
+      "start": 72.633,
+      "dur": 5.033,
+      "sub": "La motivación dura un día. Un *sistema* te cambia la vida para siempre.",
+      "linea": "r14",
+      "voz": {
+        "start": 72.953,
+        "dur": 4.153
+      }
+    },
+    {
+      "id": "s15",
+      "tipo": "final",
+      "startFrame": 2330,
+      "durFrame": 308,
+      "start": 77.667,
+      "dur": 10.267,
+      "sub": "Guarda este video para no olvidarlo en tu próximo pago, compártelo con alguien que lo necesite y *sígueme* si quieres dominar tu dinero.",
+      "linea": "r15",
+      "voz": {
+        "start": 78.007,
+        "dur": 6.615
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "r01",
+      "shot": "s01",
+      "who": "voz",
+      "text": "Nadie te dice esto: la razón por la que sigues estancado no es porque ganes poco.",
+      "start": 0.5,
+      "dur": 4.348
+    },
+    {
+      "id": "r02",
+      "shot": "s02",
+      "who": "voz",
+      "text": "Es por lo que haces en los primeros diez minutos después de cobrar.",
+      "start": 5.513,
+      "dur": 3.004
+    },
+    {
+      "id": "r03",
+      "shot": "s03",
+      "who": "voz",
+      "text": "La mayoría trabaja duro todo el mes para pagar las cuentas de todos los demás.",
+      "start": 9.353,
+      "dur": 3.773
+    },
+    {
+      "id": "r04",
+      "shot": "s04",
+      "who": "voz",
+      "text": "El alquiler, los servicios, los gustos, las salidas... y las deudas.",
+      "start": 13.773,
+      "dur": 4.282
+    },
+    {
+      "id": "r05",
+      "shot": "s05",
+      "who": "voz",
+      "text": "Y si al final sobra algo, recién ahí piensan en su futuro. Casi nunca sobra.",
+      "start": 18.68,
+      "dur": 4.936
+    },
+    {
+      "id": "r06",
+      "shot": "s06",
+      "who": "voz",
+      "text": "Mientras más ganas, más gastas. Y terminas atrapado en una carrera sin salida.",
+      "start": 24.32,
+      "dur": 5.099
+    },
+    {
+      "id": "r07",
+      "shot": "s07",
+      "who": "voz",
+      "text": "Quienes construyen éxito real juegan con otras reglas: se tratan como su factura más importante.",
+      "start": 30.247,
+      "dur": 5.14
+    },
+    {
+      "id": "r08",
+      "shot": "s08",
+      "who": "voz",
+      "text": "Aplica este sistema desde tu próximo pago. Sin importar cuánto ganes.",
+      "start": 36.167,
+      "dur": 4.46
+    },
+    {
+      "id": "r09",
+      "shot": "s09",
+      "who": "voz",
+      "text": "Antes de gastar un solo centavo, separa automáticamente el diez por ciento para ti.",
+      "start": 41.32,
+      "dur": 4.342
+    },
+    {
+      "id": "r10",
+      "shot": "s10",
+      "who": "voz",
+      "text": "Si no te alcanza, empieza con el cinco. No es para vacaciones ni emergencias: es tu fondo de libertad.",
+      "start": 46.333,
+      "dur": 6.485
+    },
+    {
+      "id": "r11",
+      "shot": "s11",
+      "who": "voz",
+      "text": "Después paga tus gastos básicos. Y solo con lo que quede, disfruta sin culpa.",
+      "start": 53.527,
+      "dur": 4.955
+    },
+    {
+      "id": "r12",
+      "shot": "s12",
+      "who": "voz",
+      "text": "Piénsalo: si mañana te bajaran el sueldo un diez por ciento, tendrías que adaptarte para vivir igual.",
+      "start": 59.187,
+      "dur": 5.29
+    },
+    {
+      "id": "r13",
+      "shot": "s13",
+      "who": "voz",
+      "text": "Hazlo hoy, pero a tu favor. Tu patrimonio crece en silencio, mes tras mes, sin depender de la fuerza de voluntad.",
+      "start": 65.187,
+      "dur": 6.987
+    },
+    {
+      "id": "r14",
+      "shot": "s14",
+      "who": "voz",
+      "text": "La motivación dura un día. Un sistema te cambia la vida para siempre.",
+      "start": 72.953,
+      "dur": 4.153
+    },
+    {
+      "id": "r15",
+      "shot": "s15",
+      "who": "voz",
+      "text": "Guarda este video para no olvidarlo en tu próximo pago, compártelo con alguien que lo necesite y sígueme si quieres dominar tu dinero.",
+      "start": 78.007,
+      "dur": 6.615
+    }
+  ],
+  "sfx": [
+    {
+      "tipo": "impact",
+      "start": 0.24,
+      "gain": 0.85
+    },
+    {
+      "tipo": "tick",
+      "start": 0.72,
+      "gain": 0.65
+    },
+    {
+      "tipo": "whoosh",
+      "start": 5.233,
+      "gain": 0.72
+    },
+    {
+      "tipo": "tick",
+      "start": 5.413,
+      "gain": 0.6
+    },
+    {
+      "tipo": "tick",
+      "start": 5.653,
+      "gain": 0.54
+    },
+    {
+      "tipo": "tick",
+      "start": 5.893,
+      "gain": 0.48
+    },
+    {
+      "tipo": "tick",
+      "start": 6.133,
+      "gain": 0.42
+    },
+    {
+      "tipo": "pop",
+      "start": 8.467,
+      "gain": 0.8
+    },
+    {
+      "tipo": "whoosh",
+      "start": 9.033,
+      "gain": 0.72
+    },
+    {
+      "tipo": "paper",
+      "start": 9.333,
+      "gain": 0.85
+    },
+    {
+      "tipo": "coin",
+      "start": 11.428,
+      "gain": 0.6
+    },
+    {
+      "tipo": "whoosh",
+      "start": 13.533,
+      "gain": 0.72
+    },
+    {
+      "tipo": "paper",
+      "start": 13.673,
+      "gain": 0.7
+    },
+    {
+      "tipo": "paper",
+      "start": 13.893,
+      "gain": 0.62
+    },
+    {
+      "tipo": "paper",
+      "start": 14.113,
+      "gain": 0.5399999999999999
+    },
+    {
+      "tipo": "coin",
+      "start": 16.129,
+      "gain": 0.5
+    },
+    {
+      "tipo": "whoosh",
+      "start": 18.4,
+      "gain": 0.72
+    },
+    {
+      "tipo": "fallo",
+      "start": 18.74,
+      "gain": 0.6
+    },
+    {
+      "tipo": "tick",
+      "start": 21.148,
+      "gain": 0.5
+    },
+    {
+      "tipo": "whoosh",
+      "start": 24.0,
+      "gain": 0.72
+    },
+    {
+      "tipo": "fallo",
+      "start": 24.28,
+      "gain": 0.8
+    },
+    {
+      "tipo": "tick",
+      "start": 24.62,
+      "gain": 0.4
+    },
+    {
+      "tipo": "tick",
+      "start": 24.9,
+      "gain": 0.4
+    },
+    {
+      "tipo": "tick",
+      "start": 25.18,
+      "gain": 0.4
+    },
+    {
+      "tipo": "tick",
+      "start": 25.46,
+      "gain": 0.4
+    },
+    {
+      "tipo": "tick",
+      "start": 25.74,
+      "gain": 0.4
+    },
+    {
+      "tipo": "whoosh",
+      "start": 29.867,
+      "gain": 0.72
+    },
+    {
+      "tipo": "ding",
+      "start": 30.167,
+      "gain": 0.8
+    },
+    {
+      "tipo": "impact",
+      "start": 32.56,
+      "gain": 0.7
+    },
+    {
+      "tipo": "whoosh",
+      "start": 35.867,
+      "gain": 0.72
+    },
+    {
+      "tipo": "pop",
+      "start": 36.087,
+      "gain": 0.8
+    },
+    {
+      "tipo": "step",
+      "start": 36.287,
+      "gain": 0.7
+    },
+    {
+      "tipo": "whoosh",
+      "start": 41.0,
+      "gain": 0.72
+    },
+    {
+      "tipo": "ding",
+      "start": 41.28,
+      "gain": 0.8
+    },
+    {
+      "tipo": "coin",
+      "start": 43.708,
+      "gain": 0.9
+    },
+    {
+      "tipo": "whoosh",
+      "start": 46.033,
+      "gain": 0.72
+    },
+    {
+      "tipo": "coin",
+      "start": 46.333,
+      "gain": 0.9
+    },
+    {
+      "tipo": "coin",
+      "start": 46.613,
+      "gain": 0.7
+    },
+    {
+      "tipo": "sparkle",
+      "start": 51.003,
+      "gain": 0.65
+    },
+    {
+      "tipo": "whoosh",
+      "start": 53.267,
+      "gain": 0.72
+    },
+    {
+      "tipo": "tick",
+      "start": 53.567,
+      "gain": 0.6
+    },
+    {
+      "tipo": "tick",
+      "start": 53.867,
+      "gain": 0.55
+    },
+    {
+      "tipo": "ding",
+      "start": 56.797,
+      "gain": 0.7
+    },
+    {
+      "tipo": "whoosh",
+      "start": 58.867,
+      "gain": 0.72
+    },
+    {
+      "tipo": "fallo",
+      "start": 59.147,
+      "gain": 0.6
+    },
+    {
+      "tipo": "pop",
+      "start": 62.096,
+      "gain": 0.7
+    },
+    {
+      "tipo": "whoosh",
+      "start": 64.867,
+      "gain": 0.72
+    },
+    {
+      "tipo": "riser",
+      "start": 67.079,
+      "dur": 1.05,
+      "gain": 0.65
+    },
+    {
+      "tipo": "coin",
+      "start": 65.417,
+      "gain": 0.65
+    },
+    {
+      "tipo": "coin",
+      "start": 65.837,
+      "gain": 0.5700000000000001
+    },
+    {
+      "tipo": "coin",
+      "start": 66.257,
+      "gain": 0.49
+    },
+    {
+      "tipo": "sparkle",
+      "start": 70.916,
+      "gain": 0.6
+    },
+    {
+      "tipo": "whoosh",
+      "start": 72.633,
+      "gain": 0.72
+    },
+    {
+      "tipo": "impact",
+      "start": 72.913,
+      "gain": 0.9
+    },
+    {
+      "tipo": "sparkle",
+      "start": 75.237,
+      "gain": 0.7
+    },
+    {
+      "tipo": "whoosh",
+      "start": 77.667,
+      "gain": 0.72
+    },
+    {
+      "tipo": "riser",
+      "start": 76.817,
+      "dur": 1.15,
+      "gain": 0.6
+    },
+    {
+      "tipo": "impact",
+      "start": 77.967,
+      "gain": 1.05
+    },
+    {
+      "tipo": "sparkle",
+      "start": 78.027,
+      "gain": 0.85
+    },
+    {
+      "tipo": "coin",
+      "start": 78.567,
+      "gain": 0.5
+    }
+  ]
+}

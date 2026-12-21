@@ -1,0 +1,85 @@
+name: Render short · La regla de los primeros 10 minutos
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: render-regla-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Si los secretos no existen quedan vacíos y el paso de Telegram se omite.
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+
+      - name: Comprobar tipos
+        run: npx tsc --noEmit
+
+      - name: Asegurar navegador de Remotion
+        run: npx remotion browser ensure || true
+
+      - name: Render (1080×1920, 30 fps)
+        run: |
+          mkdir -p entrega
+          npx remotion render src/index.ts regla-10-minutos out/regla-10-minutos.mp4 \
+            --gl=swangle --concurrency=2 --crf=18
+          cp out/regla-10-minutos.mp4 entrega/regla-10-minutos.mp4
+
+      - name: Póster y subtítulos
+        run: |
+          npx remotion still src/index.ts regla-10-minutos entrega/poster-regla.jpg \
+            --frame=1010 --gl=swangle --image-format=jpeg --jpeg-quality=86
+          cp out/regla-10-minutos.srt entrega/regla-10-minutos.srt
+          ls -lh entrega/regla-10-minutos.mp4 entrega/poster-regla.jpg entrega/regla-10-minutos.srt
+
+      - name: Subir artefactos
+        uses: actions/upload-artifact@v4
+        with:
+          name: regla-10-minutos
+          path: |
+            out/regla-10-minutos.mp4
+            entrega/poster-regla.jpg
+            entrega/regla-10-minutos.srt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Copia ligera para Telegram (<50 MB)
+        run: |
+          npx remotion ffmpeg -y -i entrega/regla-10-minutos.mp4 \
+            -vf "scale=720:1280:flags=lanczos" \
+            -c:v libx264 -preset medium -crf 27 -maxrate 4M -bufsize 8M \
+            -c:a aac -b:a 128k -movflags +faststart \
+            out/telegram-regla.mp4
+          ls -lh out/telegram-regla.mp4
+
+      - name: Aviso por Telegram
+        if: ${{ env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != '' }}
+        run: |
+          set -euo pipefail
+          ARCHIVO=out/telegram-regla.mp4
+          curl -sS --fail -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo" \
+            -F "chat_id=${TELEGRAM_CHAT_ID}" \
+            -F "video=@${ARCHIVO}" \
+            -F "caption=🎬 La regla de los primeros 10 minutos · 1% más exitoso cada día" \
+            -F "supports_streaming=true" \
+            -F "duration=88" \
+            -F "thumbnail=@entrega/poster-regla.jpg" \
+            -o out/telegram_regla_resp.json
+          cat out/telegram_regla_resp.json
+          grep -q '"ok":true' out/telegram_regla_resp.json

@@ -6,6 +6,7 @@ node_modules/
 # Build / salida de Remotion (los renders finales viven en entrega/)
 out/*
 !out/motivacion-short.srt
+!out/regla-10-minutos.srt
 !out/guion.md
 dist/
 build/

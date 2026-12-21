@@ -8,7 +8,11 @@
     "build": "tsc",
     "audio": "python scripts/build_audio.py",
     "audio:force": "python scripts/build_audio.py --force",
+    "audio:regla": "python scripts/build_audio_regla.py",
+    "audio:regla:force": "python scripts/build_audio_regla.py --force",
     "render": "remotion render src/index.ts motivacion-short out/motivacion-short.mp4 --gl=swangle --concurrency=2 --crf=18",
+    "render:regla": "remotion render src/index.ts regla-10-minutos out/regla-10-minutos.mp4 --gl=swangle --concurrency=2 --crf=18",
+    "poster:regla": "remotion still src/index.ts regla-10-minutos out/poster-regla.jpg --frame=1010 --gl=swangle --image-format=jpeg --jpeg-quality=86",
     "render:angle": "remotion render out/bundle motivacion-short out/motivacion-short.mp4 --gl=angle --concurrency=2 --crf=18",
     "bundle": "remotion bundle src/index.ts --out-dir=out/bundle",
     "poster": "remotion still src/index.ts motivacion-short out/poster.jpg --frame=980 --gl=swangle"

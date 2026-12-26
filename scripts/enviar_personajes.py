@@ -1,13 +1,15 @@
-"""Envía a Telegram el pack de imágenes de personajes (media group de hasta 10).
+"""Envía a Telegram un pack de imágenes de personajes (media group de hasta 10).
 
 Uso:
     python scripts/enviar_personajes.py                # envía entrega/personajes/*
     python scripts/enviar_personajes.py --dry-run      # solo verifica el grupo
+    python scripts/enviar_personajes.py --dir entrega/nova --caption "..."
 
 Lee TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID del entorno. Nunca imprime el token.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
@@ -24,10 +26,10 @@ CAPTION = (
 )
 
 
-def archivos() -> list[Path]:
-    if not CARPETA.is_dir():
+def archivos(carpeta: Path = CARPETA) -> list[Path]:
+    if not carpeta.is_dir():
         return []
-    return sorted(p for p in CARPETA.iterdir() if p.suffix.lower() in EXTENSIONES)
+    return sorted(p for p in carpeta.iterdir() if p.suffix.lower() in EXTENSIONES)
 
 
 def construir_media(lote: list[Path], caption: str) -> str:
@@ -73,22 +75,32 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
-    seco = "--dry-run" in sys.argv
-    lista = archivos()
+    parser = argparse.ArgumentParser(description="Envía un pack de ilustraciones a Telegram.")
+    parser.add_argument("--dir", default=str(CARPETA), help="Carpeta con las imágenes (por defecto entrega/personajes).")
+    parser.add_argument("--caption", default=CAPTION, help="Pie del álbum (Markdown).")
+    parser.add_argument("--dry-run", action="store_true", help="Solo muestra el grupo sin enviarlo.")
+    args = parser.parse_args()
+
+    carpeta = Path(args.dir)
+    if not carpeta.is_absolute():
+        carpeta = RAIZ / carpeta
+    caption = args.caption
+    seco = args.dry_run
+    lista = archivos(carpeta)
     if len(lista) != 10:
-        print(f"Aviso: hay {len(lista)} imágenes en {CARPETA} (se esperaban 10).")
+        print(f"Aviso: hay {len(lista)} imágenes en {carpeta} (se esperaban 10).")
     if not lista:
         raise SystemExit("No hay imágenes que enviar")
 
     lotes = [lista[i : i + 10] for i in range(0, len(lista), 10)]
     for n, lote in enumerate(lotes):
-        print(f"Lote {n + 1}/{len(lotes)}: {len(lote)} imágenes")
+        print(f"Lote {n + 1}/{len(lotes)}: {len(lote)} imágenes ({carpeta})")
         for p in lote:
             print(f"  - {p.name} ({p.stat().st_size // 1024} KB)")
-        print("  media:", construir_media(lote, CAPTION if n == 0 else ""))
+        print("  media:", construir_media(lote, caption if n == 0 else ""))
         if seco:
             continue
-        data = enviar(lote, CAPTION if n == 0 else "")
+        data = enviar(lote, caption if n == 0 else "")
         print(f"  Telegram OK · mensajes: {len(data.get('result', []))}")
     print("LISTO", "(dry-run)" if seco else "· enviado a Telegram")
 

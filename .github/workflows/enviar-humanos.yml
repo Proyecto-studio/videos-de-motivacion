@@ -1,0 +1,55 @@
+name: Enviar pack HUMANOS a Telegram
+
+# Solo se lanza a mano: envía entrega/humanos/*.jpg como un único álbum a Telegram.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Solo verificar el grupo sin enviar"
+        type: boolean
+        default: false
+
+concurrency:
+  group: enviar-humanos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Si los secretos no existen quedan vacíos y el envío se detiene con error.
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CAPTION: |
+        🧑 *HUMANOS · Pack de personajes simples · Videos de Motivación*
+        10 ilustraciones de personajes humanos para portadas, fondos y miniaturas.
+        🎯 1% más exitoso cada día
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar las 10 imágenes
+        run: |
+          set -euo pipefail
+          ls -lh entrega/humanos
+          total=$(find entrega/humanos -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | wc -l)
+          echo "Imágenes encontradas: ${total}"
+          test "${total}" -eq 10
+
+      - name: Comprobar secretos de Telegram
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN}" ] || [ -z "${TELEGRAM_CHAT_ID}" ]; then
+            echo "::error::Faltan los secretos TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID"
+            exit 1
+          fi
+
+      - name: Enviar álbum a Telegram
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/enviar_personajes.py --dir entrega/humanos --caption "$CAPTION" --dry-run
+          else
+            python3 scripts/enviar_personajes.py --dir entrega/humanos --caption "$CAPTION"
+          fi
